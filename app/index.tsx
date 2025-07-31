@@ -1,56 +1,56 @@
-import { Text, View } from "react-native";
+import { ScrollView, Text } from "react-native";
 
 export default function Index() {
   return (
-    <View
-      style={{
-        flex: 1,
-        justifyContent: "center",
-        alignItems: "center",
-        gap: 20,
-      }}
-    >
-     <View
-  style={{
-    width: 0,
-    height: 0,
-    backgroundColor: "transparent",
-    borderLeftWidth: 50,
-    borderRightWidth: 50,
-    borderBottomWidth: 100,
-    borderLeftColor: "transparent",
-    borderRightColor: "transparent",
-    borderBottomColor: "yellow",
-  }}
-/>
+    
+    <ScrollView contentContainerStyle={{ padding: 20 }}>
+      
+      <Text style={{ fontFamily: "Roboto-Italic-VariableFont", fontSize: 26, color: "blue", fontWeight: "bold" }}>
+        MUH. AKBAR HAERUDDIN
+        {"\n"}105841104622
+      </Text>
+      <Text style={{ fontFamily: "Lora-Italic-VariableFont", fontSize: 24 }}>
+        AGUSTIANA
+        {"\n"}105841104722
+      </Text>
+      <Text style={{ fontFamily: "poppins-bold", fontSize: 24 }}>
+        Dia Rahmatillah
+        {"\n"}105841104822
+      </Text>
+      <Text style={{ fontFamily: "Merriweather-Italic-VariableFont", fontSize: 24 }}>
+        Juliani
+        {"\n"}105841104922
+      </Text>
+      <Text style={{ fontFamily: "Raleway-Italic-VariableFont", fontSize: 24 }}>
+        Azzah Aulia Syarif
+        {"\n"}105841105022
+      </Text>
+      <Text style={{ fontFamily: "poppins-bold", fontSize: 24 }}>
+        105841105122
+        {"\n"}Syauqiyah Mujahidah Yahya
+      </Text>
+      <Text style={{ fontFamily: "Inter-Italic-VariableFont", fontSize: 24 }}>
+        105841105222
+        {"\n"}Mar'atul Azizah
+      </Text>
+      <Text style={{ fontFamily: "RobotoFlex-VariableFont", fontSize: 24 }}>
+        105841105322
+        {"\n"}Fikrah Lejahtegis
+      </Text>
+      <Text style={{ fontFamily: "Recursive-VariableFont", fontSize: 24 }}>
+        105841105422
+        {"\n"}Alya Anandha
+      </Text>
+      <Text style={{ fontFamily: "Manrope-VariableFont", fontSize: 24 }}>
+        105841105522
+        {"\n"}M. FIKRI HAIKAL AYATULLAH
+      </Text>
+      <Text style={{ fontFamily: "OpenSans-Italic-VariableFont", fontSize: 24 }}>
+        105841105622
+        {"\n"}Muh.Dirham rahim
+      </Text>
 
+    </ScrollView>
 
-      {/* Pil (berisi stambuk) */}
-      <View
-        style={{
-          paddingHorizontal: 20,
-          paddingVertical: 10,
-          backgroundColor: "lime",
-          borderRadius: 50,
-        }}
-      >
-        <Text style={{ color: "white", fontWeight: "bold" }}>105841105122</Text>
-      </View>
-
-      {/* Persegi panjang horizontal (berisi nama) */}
-      <View
-        style={{
-          width: 200,
-          height: 50,
-          backgroundColor: "pink",
-          justifyContent: "center",
-          alignItems: "center",
-        }}
-      >
-        <Text style={{ color: "white", fontSize: 16, fontWeight: "bold" }}>
-          Syauqiyah Mujahidah Yahya
-        </Text>
-      </View>
-    </View>
   );
-}
+  }
