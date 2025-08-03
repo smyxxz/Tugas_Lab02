@@ -1,48 +1,88 @@
-import { ScrollView, Text, SafeAreaView } from "react-native";
-import GaleriGambarRahasia from '../.expo/components/GaleriGambarRahasia'; // pastikan path sesuai lokasi file
+import React, { useState } from 'react';
+import { View, Image, Pressable, StyleSheet, Dimensions, ScrollView } from 'react-native';
 
-export default function IndexPage() {
+const generateGambarRahasia = () => {
+  const awal = 69;
+  const akhir = 77;
+  const urlUtama = 'https://simak.unismuh.ac.id/upload/mahasiswa/';
+  const urlAlternatif = 'https://uploads-us-west-2.insided.com/figma-en/attachment/7105e9c010b3d1f0ea893ed5ca3bd58e6cec090e.gif';
+  const nimDasar = '10584110';
+  const akhiran = '22';
+  const ekstensi = '_.jpg?1751871539';
+
+  const daftar = [];
+
+  for (let i = awal; i <= akhir; i++) {
+    const nimLengkap = `${nimDasar}${i}${akhiran}`;
+    daftar.push({
+      utama: `${urlUtama}${nimLengkap}${ekstensi}`,
+      alternatif: urlAlternatif,
+    });
+  }
+
+  // Tambahan satu gambar untuk genapkan jadi 9
+  daftar.push({
+    utama: `${urlUtama}${nimDasar}7822${ekstensi}`,
+    alternatif: urlAlternatif,
+  });
+
+  return daftar;
+};
+
+const daftarGambar = generateGambarRahasia();
+
+export default function GaleriGambarRahasia() {
+  const [statusGambar, setStatusGambar] = useState(
+    daftarGambar.map(() => ({ zoom: 1, tampilAlt: false }))
+  );
+
+  const ketikaDiklik = (index: number) => {
+    setStatusGambar((sebelumnya) =>
+      sebelumnya.map((item, i) => {
+        if (i !== index) return item;
+        const nextZoom = item.zoom < 2 ? item.zoom * 1.2 : 2;
+        return {
+          zoom: nextZoom,
+          tampilAlt: !item.tampilAlt,
+        };
+      })
+    );
+  };
+
   return (
-    <SafeAreaView style={{ flex: 1 }}>
-      <ScrollView contentContainerStyle={{ padding: 20 }}>
-        {/* Daftar Nama & NIM */}
-        <Text style={{ fontFamily: "Roboto-Italic-VariableFont", fontSize: 26, color: "blue", fontWeight: "bold" }}>
-          MUH. AKBAR HAERUDDIN{"\n"}105841104622
-        </Text>
-        <Text style={{ fontFamily: "Lora-Italic-VariableFont", fontSize: 24 }}>
-          AGUSTIANA{"\n"}105841104722
-        </Text>
-        <Text style={{ fontFamily: "poppins-bold", fontSize: 24 }}>
-          Dia Rahmatillah{"\n"}105841104822
-        </Text>
-        <Text style={{ fontFamily: "Merriweather-Italic-VariableFont", fontSize: 24 }}>
-          Juliani{"\n"}105841104922
-        </Text>
-        <Text style={{ fontFamily: "Raleway-Italic-VariableFont", fontSize: 24 }}>
-          Azzah Aulia Syarif{"\n"}105841105022
-        </Text>
-        <Text style={{ fontFamily: "poppins-bold", fontSize: 24 }}>
-          105841105122{"\n"}Syauqiyah Mujahidah Yahya
-        </Text>
-        <Text style={{ fontFamily: "Inter-Italic-VariableFont", fontSize: 24 }}>
-          105841105222{"\n"}Mar'atul Azizah
-        </Text>
-        <Text style={{ fontFamily: "RobotoFlex-VariableFont", fontSize: 24 }}>
-          105841105322{"\n"}Fikrah Lejahtegis
-        </Text>
-        <Text style={{ fontFamily: "Recursive-VariableFont", fontSize: 24 }}>
-          105841105422{"\n"}Alya Anandha
-        </Text>
-        <Text style={{ fontFamily: "Manrope-VariableFont", fontSize: 24 }}>
-          105841105522{"\n"}M. FIKRI HAIKAL AYATULLAH
-        </Text>
-        <Text style={{ fontFamily: "OpenSans-Italic-VariableFont", fontSize: 24 }}>
-          105841105622{"\n"}Muh.Dirham rahim
-        </Text>
-
-        {/* Komponen Galeri */}
-        <GaleriGambarRahasia />
-      </ScrollView>
-    </SafeAreaView>
+    <ScrollView contentContainerStyle={gayaRahasia.container}>
+      {daftarGambar.map((pasangan, idx) => (
+        <Pressable key={idx} onPress={() => ketikaDiklik(idx)}>
+          <Image
+            source={{ uri: statusGambar[idx].tampilAlt ? pasangan.alternatif : pasangan.utama }}
+            style={[
+              gayaRahasia.foto,
+              { transform: [{ scale: statusGambar[idx].zoom }] },
+            ]}
+          />
+        </Pressable>
+      ))}
+    </ScrollView>
   );
 }
+
+const ukuran = Dimensions.get('window').width / 3 - 20;
+
+const gayaRahasia = StyleSheet.create({
+  container: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    padding: 10,
+  },
+  foto: {
+    width: ukuran,
+    height: ukuran,
+    margin: 5,
+    borderRadius: 10,
+    resizeMode: 'cover',
+    backgroundColor: '#e0e0e0',
+    borderWidth: 1,
+    borderColor: '#999',
+  },
+});
